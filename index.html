@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>InfyWallet - Mock</title>
+  <style>
+    /* Page background and outer frame */
+    html,body{height:100%;margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial;}
+    body{
+      background:#efefef;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:30px;
+      box-sizing:border-box;
+    }
+    .outer-frame{
+      width:min(720px,92%);
+      border:4px solid #d8d8d8;
+      padding:28px;
+      box-sizing:border-box;
+      border-radius:6px;
+      background:transparent;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+    }
+
+    /* Card */
+    .card{
+      background:#fff;
+      border-radius:12px;
+      padding:34px 40px;
+      box-shadow:0 12px 22px rgba(18,18,18,0.08);
+      width:100%;
+      max-width:420px;
+      text-align:center;
+    }
+
+    /* Balance */
+    .balance {
+      color:#2c7a2c; /* green */
+      font-weight:600;
+      font-size:28px;
+      margin-bottom:22px;
+    }
+
+    /* Buttons */
+    .btn {
+      display:block;
+      width:100%;
+      padding:12px 18px;
+      border-radius:8px;
+      font-size:16px;
+      font-weight:600;
+      border:0;
+      cursor:pointer;
+      box-shadow:0 6px 12px rgba(16,16,16,0.06);
+      transition:transform .08s ease, box-shadow .08s ease, opacity .08s;
+      margin:10px 0;
+    }
+    .btn:active{ transform:translateY(1px); }
+    .btn:focus{ outline:2px solid rgba(0,0,0,0.06); outline-offset:2px; }
+
+    .btn-deposit { background:#3aa158; color:#fff; }
+    .btn-withdraw{ background:#e04b4b; color:#fff; }
+
+    /* Make buttons look like large blocks like sample */
+    .btn-deposit:hover{ opacity:.95; }
+    .btn-withdraw:hover{ opacity:.95; }
+
+    /* small responsive tweak */
+    @media (max-width:420px){
+      .card{ padding:22px; }
+      .balance{ font-size:24px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="outer-frame" role="region" aria-label="Expected Output">
+    <div class="card" role="group" aria-label="Wallet card">
+      <div class="balance" id="balance">$0</div>
+
+      <button class="btn btn-deposit" id="depositBtn" type="button">Deposit</button>
+      <button class="btn btn-withdraw" id="withdrawBtn" type="button">Withdraw</button>
+    </div>
+  </div>
+
+  <script>
+    // Optional: tiny demo behavior to update the shown balance
+    (function(){
+      const balEl = document.getElementById('balance');
+      const dep = document.getElementById('depositBtn');
+      const wit = document.getElementById('withdrawBtn');
+      let balance = 0;
+
+      dep.addEventListener('click', ()=> {
+        const amt = 10; // sample increment
+        balance += amt;
+        balEl.textContent = '$' + balance;
+      });
+
+      wit.addEventListener('click', ()=> {
+        const amt = 10;
+        balance = Math.max(0, balance - amt);
+        balEl.textContent = '$' + balance;
+      });
+    })();
+  </script>
+</body>
+</html>
